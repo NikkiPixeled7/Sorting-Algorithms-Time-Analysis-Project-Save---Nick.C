@@ -101,11 +101,14 @@ if __name__ == "__main__":
     print("Unsorted:", sample)
     print("Sorted:  ", introsort(sample))
 
+    x = 100
 
-    import random
-    import timeit
-
-    data = [random.randint(-10_000, 10_000) for _ in range(10_000)]
+    data = [random.randint(-x, x-1) for _ in range(x)]
     runs = 10
-    total = timeit.timeit(lambda: introsort(data.copy()), number=runs)
-    print(f"introsort: {total / runs * 1000:.3f} ms per run ({runs} runs, n={len(data)})")
+    times = timeit.repeat(lambda: introsort(data.copy()), number=1, repeat=runs)
+
+    lo, avg, hi = min(times), sum(times) / len(times), max(times)
+    print(f"introsort ({runs} runs, n={len(data)})")
+    print(f"  min: {lo} s  |  {lo * 1000} ms")
+    print(f"  avg: {avg} s  |  {avg * 1000} ms")
+    print(f"  max: {hi} s  |  {hi * 1000} ms")
