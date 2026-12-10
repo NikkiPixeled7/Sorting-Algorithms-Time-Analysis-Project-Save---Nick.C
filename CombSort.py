@@ -1,3 +1,5 @@
+import random
+import timeit
 
 def comb_sort(arr: list) -> list:
     n = len(arr)
@@ -32,10 +34,13 @@ if __name__ == "__main__":
     print("Unsorted:", sample)
     print("Sorted:  ", comb_sort(sample))
 
-    import random
-    import timeit
+    x = 100
 
-    data = [random.randint(-10_000, 10_000) for _ in range(10_000)]
-    runs = 10
-    total = timeit.timeit(lambda: comb_sort(data.copy()), number=runs)
-    print(f"comb_sort: {total / runs * 1000:.3f} ms per run ({runs} runs, n={len(data)})")
+    data = [random.randint(-x, x-1) for _ in range(x)]
+    runs = 15
+    times = timeit.repeat(lambda: comb_sort(data.copy()), number=1, repeat=runs)
+
+    print(f"comb_sort ({runs} runs, n={len(data)})")
+    print(f"  min: {min(times)} s")
+    print(f"  avg: {sum(times) / len(times)} s")
+    print(f"  max: {max(times)} s")
