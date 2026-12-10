@@ -100,3 +100,12 @@ if __name__ == "__main__":
 
     print("Unsorted:", sample)
     print("Sorted:  ", introsort(sample))
+
+
+    import random
+    import timeit
+
+    data = [random.randint(-10_000, 10_000) for _ in range(10_000)]
+    runs = 10
+    total = timeit.timeit(lambda: introsort(data.copy()), number=runs)
+    print(f"introsort: {total / runs * 1000:.3f} ms per run ({runs} runs, n={len(data)})")
