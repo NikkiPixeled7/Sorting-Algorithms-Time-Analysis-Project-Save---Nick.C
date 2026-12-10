@@ -41,6 +41,6 @@ if __name__ == "__main__":
     times = timeit.repeat(lambda: comb_sort(data.copy()), number=1, repeat=runs)
 
     print(f"comb_sort ({runs} runs, n={len(data)})")
-    print(f"  min: {min(times)} s")
-    print(f"  avg: {sum(times) / len(times)} s")
-    print(f"  max: {max(times)} s")
+    print(f"  min: {min(times)} s  |  {min(times) * 1000} ms")
+    print(f"  avg: {sum(times) / len(times)} s  |  {sum(times) / len(times) * 1000} ms")
+    print(f"  max: {max(times)} s  |  {max(times) * 1000} ms")
