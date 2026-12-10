@@ -56,3 +56,12 @@ if __name__ == "__main__":
 
     print("Unsorted:", sample)
     print("Sorted:  ", msd_radix_sort(sample))
+
+
+    import random
+    import timeit
+
+    data = [random.randint(-10_000, 10_000) for _ in range(10_000)]
+    runs = 10
+    total = timeit.timeit(lambda: msd_radix_sort(data.copy()), number=runs)
+    print(f"msd_radix_sort: {total / runs * 1000:.3f} ms per run ({runs} runs, n={len(data)})")
