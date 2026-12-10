@@ -1,3 +1,5 @@
+import timeit
+import random
 
 def msd_radix_sort(nums: list[int], exp: int | None = None) -> list[int]:
     if len(nums) <= 1:
@@ -52,16 +54,20 @@ def msd_radix_sort(nums: list[int], exp: int | None = None) -> list[int]:
 
 
 if __name__ == "__main__":
-    sample = [170, 45, 75, 90, 802, 24, 2, 66, -45, -10, 0]
+    sample = [
+        34, 7, 23, 32, 5, 62, 78, 12, 0,
+        -4, 19, 88, 3, 45, 11, 29, 1
+    ]
 
     print("Unsorted:", sample)
     print("Sorted:  ", msd_radix_sort(sample))
 
+    x = 1000000
 
-    import random
-    import timeit
+    data = [random.randint(-x, x-1) for _ in range(x)]
+    runs = 15
+    times = timeit.repeat(lambda: msd_radix_sort(data.copy()), number=1, repeat=runs)
 
-    data = [random.randint(-10_000, 10_000) for _ in range(10_000)]
-    runs = 10
-    total = timeit.timeit(lambda: msd_radix_sort(data.copy()), number=runs)
-    print(f"msd_radix_sort: {total / runs * 1000:.3f} ms per run ({runs} runs, n={len(data)})")
+    lo, avg, hi = min(times), sum(times) / len(times), max(times)
+    print(f"radix msd sort ({runs} runs, n={len(data)})")
+    print(f"  max: {hi} s  |  {hi * 1000} ms")
