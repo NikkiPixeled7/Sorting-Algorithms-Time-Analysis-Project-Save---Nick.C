@@ -34,7 +34,7 @@ if __name__ == "__main__":
     print("Unsorted:", sample)
     print("Sorted:  ", comb_sort(sample))
 
-    x = 100
+    x = 1000000
 
     data = [random.randint(-x, x-1) for _ in range(x)]
     runs = 15
